@@ -1,0 +1,73 @@
+import type { Account, AccountId, Category, Settings, TxKind } from './types';
+
+/** Palette de marque (guide de style Financy). */
+export const BRAND = {
+  red: '#E0533D',
+  lavender: '#9DA7D0',
+  teal: '#469B88',
+  blue: '#377CC8',
+  yellow: '#EED868',
+  pink: '#E78C9D',
+} as const;
+
+const PALETTE = [BRAND.red, BRAND.blue, BRAND.teal, BRAND.yellow, BRAND.pink, BRAND.lavender];
+
+export const ACCOUNTS: readonly Account[] = [
+  { id: 'desjardins', name: 'Desjardins (chèque)', currency: 'CAD', icon: '🏦' },
+  { id: 'mastercard', name: 'Mastercard', currency: 'CAD', icon: '💳' },
+  { id: 'wave', name: 'Wave (FCFA)', currency: 'XOF', icon: '🌊' },
+];
+
+export function getAccount(id: AccountId): Account {
+  return ACCOUNTS.find((a) => a.id === id) ?? ACCOUNTS[0]!;
+}
+
+type CategorySeed = [id: string, name: string, icon: string];
+
+const INCOME: CategorySeed[] = [
+  ['rev-cimf', 'CIMF', '💼'],
+  ['rev-parascolaires', 'Parascolaires', '🎯'],
+  ['rev-surveillances', 'Surveillances Poly', '📝'],
+  ['rev-charge-tp', 'Chargé de TP', '🧑‍🏫'],
+  ['rev-freelance', 'Freelance', '💻'],
+  ['rev-allocation', 'Allocation Canada', '🍁'],
+  ['rev-autre', 'Autre', '➕'],
+];
+
+const EXPENSE: CategorySeed[] = [
+  ['dep-loyer', 'Loyer', '🏠'],
+  ['dep-transport', 'Transport', '🚇'],
+  ['dep-telephone', 'Téléphone', '📱'],
+  ['dep-abonnements', 'Abonnements', '🔁'],
+  ['dep-epicerie', 'Épicerie', '🛒'],
+  ['dep-restos', 'Restos', '🍽️'],
+  ['dep-uber', 'Uber/covoiturage', '🚗'],
+  ['dep-shopping', 'Shopping', '🛍️'],
+  ['dep-sorties', 'Sorties', '🎉'],
+  ['dep-scolarite', 'Frais de scolarité', '🎓'],
+  ['dep-conduite', 'École de conduite', '🚦'],
+  ['dep-voyage', 'Voyage', '✈️'],
+  ['dep-autre', 'Autre', '📦'],
+];
+
+function build(kind: TxKind, seeds: CategorySeed[]): Category[] {
+  return seeds.map(([id, name, icon], i) => ({
+    id,
+    name,
+    kind,
+    icon,
+    color: PALETTE[i % PALETTE.length]!,
+    order: i,
+  }));
+}
+
+export const DEFAULT_CATEGORIES: readonly Category[] = [...build('income', INCOME), ...build('expense', EXPENSE)];
+
+/** Incrémenter à chaque étape qui ajoute des données par défaut. */
+export const SEED_VERSION = 1;
+
+export const DEFAULT_SETTINGS: Settings = {
+  xofPerCad: 440,
+  loanCapCents: 30000,
+  seedVersion: SEED_VERSION,
+};

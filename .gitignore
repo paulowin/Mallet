@@ -1,0 +1,33 @@
+# Dépendances et build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Variables d'environnement (config Firebase) : seul .env.example est versionné
+.env
+.env.*
+!.env.example
+
+# Données personnelles : relevés bancaires et sauvegardes, jamais dans Git
+*.csv
+*.ofx
+*.qfx
+mallet-sauvegarde-*.json
+releves/
+sauvegardes/
+
+# Firebase / Vercel
+.firebase/
+.firebaserc
+*-debug.log
+firebase-export-*/
+.vercel/
+
+# Éditeurs et système
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
