@@ -1,6 +1,15 @@
-import { onSnapshot } from 'firebase/firestore';
+import { deleteField, onSnapshot, updateDoc } from 'firebase/firestore';
 import type { Category } from '../../domain/types';
-import { userCol } from '../paths';
+import { userCol, userDoc } from '../paths';
+import { fireAndForget } from './common';
+
+/** Définit le budget mensuel d'une catégorie ; null le retire. */
+export function setCategoryBudget(uid: string, categoryId: string, cents: number | null): void {
+  fireAndForget(
+    updateDoc(userDoc(uid, 'categories', categoryId), { monthlyBudgetCents: cents ?? deleteField() }),
+    'la mise à jour du budget',
+  );
+}
 
 export function subscribeCategories(
   uid: string,

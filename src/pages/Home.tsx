@@ -1,29 +1,39 @@
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, CircleAlert } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { BudgetEditor } from '../components/dashboard/BudgetEditor';
+import { BudgetList } from '../components/dashboard/BudgetList';
+import { ExpenseDonut } from '../components/dashboard/ExpenseDonut';
+import { MonthComparison } from '../components/dashboard/MonthComparison';
 import { TransactionList } from '../components/transactions/TransactionList';
 import { useTransactionSheets } from '../components/transactions/useTransactionSheets';
 import { Fab } from '../components/ui/Fab';
+import { MonthSwitcher } from '../components/ui/MonthSwitcher';
+import { Sheet } from '../components/ui/Sheet';
 import { currentMonth } from '../domain/dates';
-import { computeTotals } from '../domain/transactions';
 import { useUser } from '../hooks/AuthProvider';
-import { useMonthTransactions } from '../hooks/useMonthTransactions';
+import { useSharedData } from '../hooks/DataProvider';
+import { useMonthSummary } from '../hooks/useMonthSummary';
 import { formatCad, formatMonthLabel } from '../lib/format';
 
 function greeting(now = new Date()): string {
   return now.getHours() < 18 ? 'Bonjour' : 'Bonsoir';
 }
 
+/** Écran principal : la vue du mois. */
 export function Home() {
   const user = useUser();
-  const month = currentMonth();
-  const { transactions, loading } = useMonthTransactions(month);
+  const { categoryById } = useSharedData();
+  const [month, setMonth] = useState(currentMonth);
+  const [editingBudgets, setEditingBudgets] = useState(false);
+  const summary = useMonthSummary(month);
   const sheets = useTransactionSheets();
-  const totals = computeTotals(transactions);
+  const { totals } = summary;
   const firstName = user.displayName?.split(' ')[0] ?? '';
 
   return (
     <>
-      <header className="mb-5 flex items-center gap-3">
+      <header className="mb-4 flex items-center gap-3">
         {user.photoURL ? (
           <img src={user.photoURL} alt="" className="h-11 w-11 rounded-full" referrerPolicy="no-referrer" />
         ) : (
@@ -37,8 +47,22 @@ export function Home() {
         </div>
       </header>
 
+      <MonthSwitcher month={month} onChange={setMonth} />
+
+      {summary.overBudget.length > 0 && (
+        <div role="alert" className="mt-3 flex gap-2 rounded-2xl bg-expense/10 p-3 text-sm text-expense">
+          <CircleAlert size={18} className="mt-0.5 shrink-0" />
+          <p>
+            <span className="font-bold">Budget dépassé : </span>
+            {summary.overBudget
+              .map((b) => `${b.category.name} (+${formatCad(-b.status.remainingCents)})`)
+              .join(', ')}
+          </p>
+        </div>
+      )}
+
       {/* Carte de solde, inspirée de la carte « Total Balance » de Financy */}
-      <section className="relative overflow-hidden rounded-3xl bg-hero p-5 text-white">
+      <section className="relative mt-3 overflow-hidden rounded-3xl bg-hero p-5 text-white">
         <span className="absolute -top-8 -right-6 h-24 w-24 rounded-full bg-brand-blue" aria-hidden />
         <span className="absolute top-8 -right-8 h-16 w-16 rounded-full bg-brand-yellow" aria-hidden />
         <span className="absolute -bottom-10 -left-6 h-20 w-20 rounded-full bg-brand-teal" aria-hidden />
@@ -65,25 +89,73 @@ export function Home() {
         </div>
       </section>
 
-      <section className="mt-7">
-        <div className="mb-3 flex items-baseline justify-between">
-          <h2 className="text-xl font-bold">Transactions</h2>
+      <Section title="Dépenses par catégorie">
+        <ExpenseDonut slices={summary.slices} totalCents={totals.expenseCents} categoryById={categoryById} />
+      </Section>
+
+      <Section
+        title="Budgets"
+        action={
+          summary.budgets.length > 0 && (
+            <button type="button" onClick={() => setEditingBudgets(true)} className="text-sm font-semibold text-brand-blue">
+              Modifier
+            </button>
+          )
+        }
+      >
+        <BudgetList rows={summary.budgets} onEdit={() => setEditingBudgets(true)} />
+      </Section>
+
+      <Section title="Mois précédent">
+        {summary.hasPrevious ? (
+          <MonthComparison
+            comparison={summary.comparison}
+            increases={summary.increases}
+            previousMonth={summary.previousMonth}
+            categoryById={categoryById}
+          />
+        ) : (
+          <p className="rounded-3xl bg-card p-5 text-center text-muted">
+            Aucune transaction en {formatMonthLabel(summary.previousMonth)} : rien à comparer.
+          </p>
+        )}
+      </Section>
+
+      <Section
+        title="Transactions"
+        action={
           <Link to="/transactions" className="text-sm font-semibold text-brand-blue">
             Voir tout
           </Link>
-        </div>
-        {loading ? (
+        }
+      >
+        {summary.loading ? (
           <p className="text-muted">Chargement…</p>
-        ) : transactions.length === 0 ? (
+        ) : summary.transactions.length === 0 ? (
           <EmptyState onAdd={sheets.openQuick} />
         ) : (
-          <TransactionList transactions={transactions} onSelect={sheets.openEdit} limit={5} />
+          <TransactionList transactions={summary.transactions} onSelect={sheets.openEdit} limit={5} />
         )}
-      </section>
+      </Section>
 
       <Fab onClick={sheets.openQuick} label="Ajout rapide" />
       {sheets.element}
+      <Sheet open={editingBudgets} title="Budgets mensuels" onClose={() => setEditingBudgets(false)}>
+        {editingBudgets && <BudgetEditor onDone={() => setEditingBudgets(false)} />}
+      </Sheet>
     </>
+  );
+}
+
+function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="mt-7">
+      <div className="mb-3 flex items-baseline justify-between">
+        <h2 className="text-xl font-bold">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
   );
 }
 

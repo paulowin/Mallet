@@ -10,6 +10,12 @@ export const BRAND = {
   pink: '#E78C9D',
 } as const;
 
+/**
+ * Couleurs des graphiques : teintes Financy assombries pour rester distinctes,
+ * y compris pour les daltoniens (validé en mode clair et sombre). Ordre fixe.
+ */
+export const CHART_COLORS = ['#D2452F', '#2F6DB5', '#B8891A', '#1F8A6E', '#7A6FC4'] as const;
+
 const PALETTE = [BRAND.red, BRAND.blue, BRAND.teal, BRAND.yellow, BRAND.pink, BRAND.lavender];
 
 export const ACCOUNTS: readonly Account[] = [
