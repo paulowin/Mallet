@@ -91,6 +91,7 @@ export function CategoryGrid({ categories, selectedId, onSelect }: CategoryGridP
           type="button"
           role="radio"
           aria-checked={selectedId === c.id}
+          aria-label={c.name}
           onClick={() => onSelect(c.id)}
           className={`flex flex-col items-center gap-1 rounded-2xl p-2 text-center transition active:scale-95 ${
             selectedId === c.id ? 'bg-field ring-2 ring-ink' : ''

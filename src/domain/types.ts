@@ -38,9 +38,34 @@ export interface Transaction {
   accountId: AccountId;
   note?: string;
   source: TxSource;
+  /** Dépense fixe qui a généré cette transaction. */
+  recurringId?: string;
   createdAt: number;
   updatedAt: number;
 }
+
+/** Dépense fixe, ajoutée automatiquement tous les N mois. */
+export interface Recurring {
+  id: string;
+  label: string;
+  amountCents: number;
+  /** 1 = tous les mois, 4 = tous les 4 mois (OPUS)… */
+  everyNMonths: number;
+  /** Un mois où la dépense tombe : fixe le cycle quand everyNMonths > 1. */
+  startMonth: string;
+  dayOfMonth: number;
+  categoryId: string;
+  accountId: AccountId;
+  active: boolean;
+  /** Dernier mois déjà traité : on ne génère que les mois suivants. */
+  lastGeneratedMonth: string;
+  createdAt: number;
+}
+
+export type RecurringInput = Pick<
+  Recurring,
+  'label' | 'amountCents' | 'everyNMonths' | 'startMonth' | 'dayOfMonth' | 'categoryId' | 'accountId'
+>;
 
 /** Données saisies dans le formulaire, avant ajout des champs techniques. */
 export type TransactionInput = Pick<

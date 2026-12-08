@@ -53,7 +53,12 @@ function TransactionRow({ tx, onClick }: { tx: Transaction; onClick: () => void 
     >
       <CategoryIcon category={category} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold">{category?.name ?? 'Catégorie supprimée'}</span>
+        <span className="flex items-center gap-1.5">
+          <span className="truncate font-semibold">{category?.name ?? 'Catégorie supprimée'}</span>
+          {tx.source === 'recurring' && (
+            <span className="shrink-0 rounded-full bg-brand-lavender/25 px-1.5 py-0.5 text-[10px] font-bold uppercase">Fixe</span>
+          )}
+        </span>
         <span className="block truncate text-sm text-muted">{subtitle}</span>
       </span>
       <span className="text-right">

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { watchAuth, type User } from '../data/auth';
+import { generateRecurring } from '../data/repositories/recurring';
 import { ensureSeeded } from '../data/seed';
 
 type AuthState =
@@ -18,7 +19,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         (user) => {
           if (user) {
             setState({ status: 'signedIn', user });
-            ensureSeeded(user.uid).catch((e) => console.error('Initialisation des données', e));
+            ensureSeeded(user.uid)
+              .then(() => generateRecurring(user.uid))
+              .catch((e) => console.error('Initialisation des données', e));
           } else {
             setState((s) => (s.status === 'signedOut' ? s : { status: 'signedOut' }));
           }
@@ -27,6 +30,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ),
     [],
   );
+
+  // Si l'app reste ouverte d'un mois à l'autre, on ajoute les dépenses fixes au retour au premier plan.
+  const uid = state.status === 'signedIn' ? state.user.uid : null;
+  useEffect(() => {
+    if (!uid) return;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') generateRecurring(uid).catch((e) => console.error(e));
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [uid]);
 
   return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>;
 }

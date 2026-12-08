@@ -10,7 +10,7 @@ Firestore garde une copie locale des données : l'app fonctionne hors ligne et s
 
 - [x] 1. Transactions : ajout rapide, ajout, modification, suppression, conversion FCFA
 - [x] 2. Vue mensuelle : graphique, budgets, comparaison avec le mois précédent
-- [ ] 3. Dépenses fixes
+- [x] 3. Dépenses fixes
 - [ ] 4. Prêts
 - [ ] 5. Objectifs d'épargne
 - [ ] 6. Heures de travail hors campus

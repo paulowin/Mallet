@@ -5,6 +5,7 @@ import { ComingSoon } from './pages/ComingSoon';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { More } from './pages/More';
+import { RecurringPage } from './pages/RecurringPage';
 import { Transactions } from './pages/Transactions';
 
 function Gate() {
@@ -22,6 +23,7 @@ function Gate() {
         <Route path="prets" element={<ComingSoon title="Prêts" step="Prêts" />} />
         <Route path="objectifs" element={<ComingSoon title="Objectifs" step="Objectifs" />} />
         <Route path="plus" element={<More />} />
+        <Route path="plus/depenses-fixes" element={<RecurringPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

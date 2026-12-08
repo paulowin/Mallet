@@ -1,4 +1,4 @@
-import type { Account, AccountId, Category, Settings, TxKind } from './types';
+import type { Account, AccountId, Category, RecurringInput, Settings, TxKind } from './types';
 
 /** Palette de marque (guide de style Financy). */
 export const BRAND = {
@@ -69,8 +69,52 @@ function build(kind: TxKind, seeds: CategorySeed[]): Category[] {
 
 export const DEFAULT_CATEGORIES: readonly Category[] = [...build('income', INCOME), ...build('expense', EXPENSE)];
 
+/** Dépenses fixes préremplies (modifiables et désactivables dans l'app). */
+export const DEFAULT_RECURRING: readonly (RecurringInput & { id: string })[] = [
+  {
+    id: 'loyer-udem',
+    label: 'Loyer résidence UdeM',
+    amountCents: 47900,
+    everyNMonths: 1,
+    startMonth: '2026-11',
+    dayOfMonth: 1,
+    categoryId: 'dep-loyer',
+    accountId: 'desjardins',
+  },
+  {
+    id: 'opus',
+    label: 'OPUS',
+    amountCents: 25100,
+    everyNMonths: 4,
+    startMonth: '2026-11', // période en cours : novembre à février, puis mars
+    dayOfMonth: 1,
+    categoryId: 'dep-transport',
+    accountId: 'desjardins',
+  },
+  {
+    id: 'fizz',
+    label: 'Téléphone Fizz',
+    amountCents: 3283,
+    everyNMonths: 1,
+    startMonth: '2026-11',
+    dayOfMonth: 1,
+    categoryId: 'dep-telephone',
+    accountId: 'desjardins',
+  },
+  {
+    id: 'claude',
+    label: 'Claude (ma part)',
+    amountCents: 1400,
+    everyNMonths: 1,
+    startMonth: '2026-11',
+    dayOfMonth: 1,
+    categoryId: 'dep-abonnements',
+    accountId: 'desjardins',
+  },
+];
+
 /** Incrémenter à chaque étape qui ajoute des données par défaut. */
-export const SEED_VERSION = 1;
+export const SEED_VERSION = 2;
 
 export const DEFAULT_SETTINGS: Settings = {
   xofPerCad: 440,
