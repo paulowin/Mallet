@@ -65,6 +65,8 @@ describe('règles préremplies', () => {
   it('ignore les paiements de la carte, des deux côtés', () => {
     expect(build([line('Paiement facture / Mastercard', 300)])[0]!.status).toBe('ignored');
     expect(build([line('PAIEMENT CAISSE', 300, '2026-12-10', 'income')], [], 'mastercard')[0]!.status).toBe('ignored');
+    // Texte coupé par Desjardins.
+    expect(build([line('Paiement facture - AccesD Internet /Desjardins Cash Back Mastercar', 300)])[0]!.status).toBe('ignored');
   });
 
   it('laisse le reste à classer, et ne met pas un remboursement dans une dépense', () => {

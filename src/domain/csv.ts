@@ -227,6 +227,35 @@ export function guessMapping(rows: readonly string[][], isCreditCard: boolean): 
   };
 }
 
+/**
+ * Desjardins n'entoure pas toujours ses textes de guillemets : une virgule dans une description
+ * ajoute alors une cellule et décale les montants. On recolle ces morceaux à la description.
+ */
+export function realignRows(rows: readonly string[][], description: number): string[][] {
+  const widths = new Map<number, number>();
+  for (const r of rows) widths.set(r.length, (widths.get(r.length) ?? 0) + 1);
+  const usual = [...widths].reduce((a, b) => (b[1] > a[1] ? b : a), [0, 0])[0];
+
+  return rows.map((row) => {
+    const extra = row.length - usual;
+    if (extra <= 0) return row;
+    const pieces = row.slice(description + 1, description + 1 + extra);
+    // Une cellule vide ou un montant ne vient pas d'une description coupée.
+    if (pieces.length < extra || pieces.some((p) => p === '' || parseCsvAmount(p) !== null)) return row;
+    const text = [cellAt(row, description), ...pieces].join(', ');
+    return [...row.slice(0, description), text, ...row.slice(description + 1 + extra)];
+  });
+}
+
+/** Découpe un relevé et propose ses colonnes. Null si aucune date trouvée. */
+export function readStatement(text: string, isCreditCard: boolean): { rows: string[][]; mapping: ColumnMapping } | null {
+  const raw = parseCsv(text);
+  const first = guessMapping(raw, isCreditCard);
+  if (!first) return null;
+  const rows = realignRows(raw, first.description);
+  return { rows, mapping: guessMapping(rows, isCreditCard) ?? first };
+}
+
 /** Nom affiché d'une colonne : son titre, ou un exemple de contenu. */
 export function columnLabels(rows: readonly string[][], mapping: Pick<ColumnMapping, 'date' | 'dateFormat'>): string[] {
   const width = Math.max(0, ...rows.map((r) => r.length));

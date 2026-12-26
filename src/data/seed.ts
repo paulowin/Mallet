@@ -1,6 +1,14 @@
-import { getDoc, writeBatch } from 'firebase/firestore';
+import { arrayUnion, getDoc, writeBatch } from 'firebase/firestore';
 import { addMonths, currentMonth } from '../domain/dates';
-import { DEFAULT_CATEGORIES, DEFAULT_GOALS, DEFAULT_IMPORT_RULES, DEFAULT_RECURRING, DEFAULT_SETTINGS, SEED_VERSION } from '../domain/defaults';
+import {
+  CUT_CARD_PAYMENT_KEYWORD,
+  DEFAULT_CATEGORIES,
+  DEFAULT_GOALS,
+  DEFAULT_IMPORT_RULES,
+  DEFAULT_RECURRING,
+  DEFAULT_SETTINGS,
+  SEED_VERSION,
+} from '../domain/defaults';
 import { db } from './firebase';
 import { settingsDoc, userDoc } from './paths';
 
@@ -11,9 +19,11 @@ import { settingsDoc, userDoc } from './paths';
  */
 export async function ensureSeeded(uid: string): Promise<void> {
   const ref = settingsDoc(uid);
+  const cardRuleRef = userDoc(uid, 'reglesImport', 'paiement-carte');
   let snap;
+  let cardRule;
   try {
-    snap = await getDoc(ref);
+    [snap, cardRule] = await Promise.all([getDoc(ref), getDoc(cardRuleRef)]);
   } catch {
     return; // hors ligne au tout premier lancement
   }
@@ -46,6 +56,10 @@ export async function ensureSeeded(uid: string): Promise<void> {
     DEFAULT_IMPORT_RULES.forEach(({ id, ...rule }, i) =>
       batch.set(userDoc(uid, 'reglesImport', id), { ...rule, createdAt: Date.now() + i }, { merge: true }),
     );
+  }
+  // Règle supprimée ou changée par l'utilisateur : on n'y touche pas.
+  if (current === 4 && cardRule.exists() && cardRule.get('action') === 'ignore') {
+    batch.update(cardRuleRef, { keywords: arrayUnion(CUT_CARD_PAYMENT_KEYWORD) });
   }
   batch.set(ref, { seedVersion: SEED_VERSION }, { merge: true });
   await batch.commit();

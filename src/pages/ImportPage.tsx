@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { MappingStep } from '../components/import/MappingStep';
 import { ReviewStep } from '../components/import/ReviewStep';
 import { getAllTransactions, importTransactions } from '../data/repositories/transactions';
-import { decodeCsv, guessMapping, parseCsv, readLine, type ColumnMapping } from '../domain/csv';
+import { decodeCsv, readLine, readStatement, type ColumnMapping } from '../domain/csv';
 import { getAccount } from '../domain/defaults';
 import { buildImportRows, type ImportRow } from '../domain/importer';
 import type { AccountId, Transaction } from '../domain/types';
@@ -43,12 +43,11 @@ export function ImportPage() {
     setError(undefined);
     try {
       if (file.size > MAX_BYTES) return setError('Ce fichier est trop gros pour un relevé (plus de 5 Mo).');
-      const rows = parseCsv(decodeCsv(await file.arrayBuffer()));
-      const guess = guessMapping(rows, accountId === 'mastercard');
-      if (!guess) return setError("Je ne trouve aucune date dans ce fichier. Est-ce bien un relevé au format CSV ?");
+      const statement = readStatement(decodeCsv(await file.arrayBuffer()), accountId === 'mastercard');
+      if (!statement) return setError("Je ne trouve aucune date dans ce fichier. Est-ce bien un relevé au format CSV ?");
       const existing = await getAllTransactions(uid);
-      setMapping(guess);
-      setStep({ type: 'mapping', rows, existing });
+      setMapping(statement.mapping);
+      setStep({ type: 'mapping', rows: statement.rows, existing });
     } catch (err) {
       console.error('Lecture du relevé', err);
       setError("Impossible de lire ce fichier. Réessaie, ou télécharge-le à nouveau depuis AccèsD.");

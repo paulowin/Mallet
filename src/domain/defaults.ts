@@ -121,8 +121,11 @@ export const DEFAULT_GOALS: readonly (GoalInput & { id: string })[] = [
 ];
 
 /** Règles d'import préremplies (modifiables et supprimables dans l'app). */
+/** Desjardins coupe les longs textes : « … Desjardins Cash Back Mastercar ». */
+export const CUT_CARD_PAYMENT_KEYWORD = 'PAIEMENT FACTURE*MASTERCAR';
+
 export const DEFAULT_IMPORT_RULES: readonly (ImportRuleInput & { id: string })[] = [
-  { id: 'paiement-carte', keywords: ['PAIEMENT CAISSE', 'PAIEMENT FACTURE*MASTERCARD'], action: 'ignore' },
+  { id: 'paiement-carte', keywords: ['PAIEMENT CAISSE', 'PAIEMENT FACTURE*MASTERCARD', CUT_CARD_PAYMENT_KEYWORD], action: 'ignore' },
   { id: 'loyer', keywords: ['U DE M RESIDENCE', 'UDEM WEB RESIDENCES'], action: 'categorize', categoryId: 'dep-loyer' },
   { id: 'epicerie', keywords: ['DOLLARAMA', 'MAXI'], action: 'categorize', categoryId: 'dep-epicerie' },
   { id: 'telephone', keywords: ['FIZZ'], action: 'categorize', categoryId: 'dep-telephone' },
@@ -133,7 +136,7 @@ export const DEFAULT_IMPORT_RULES: readonly (ImportRuleInput & { id: string })[]
 ];
 
 /** Incrémenter à chaque étape qui ajoute des données par défaut. */
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 export const DEFAULT_SETTINGS: Settings = {
   xofPerCad: 440,

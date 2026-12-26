@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { columnLabels, decodeCsv, guessMapping, parseCsv, parseCsvAmount, parseCsvDate, readLine } from './csv';
+import { columnLabels, decodeCsv, guessMapping, parseCsv, parseCsvAmount, parseCsvDate, readLine, readStatement } from './csv';
 
 // Relevés inventés, dans la forme d'AccèsD : pas de titres, retrait et dépôt séparés, solde à la fin.
 const CHEQUING = parseCsv(
@@ -23,6 +23,34 @@ describe('parseCsv', () => {
   it('lit le Windows-1252 et l’UTF-8', () => {
     expect(decodeCsv(new Uint8Array([0x44, 0xe9, 0x70, 0xf4, 0x74]).buffer)).toBe('Dépôt');
     expect(decodeCsv(new TextEncoder().encode('Dépôt').buffer as ArrayBuffer)).toBe('Dépôt');
+  });
+});
+
+describe('readStatement', () => {
+  // Forme réelle d'AccèsD (données inventées) : textes sans guillemets, solde en 15e colonne.
+  const row = (seq: number, text: string, out: string, into: string) =>
+    `Caisse Exemple,000000,EOP,2026/12/02,${seq},${text},"",${out || '""'},${into || '""'},"","","","","",100.00,""`;
+
+  it('recolle une description coupée par une virgule : la sortie reste une sortie', () => {
+    const s = readStatement(
+      [row(1, 'Achat /CAFE TEST, MTL', '12.00', ''), row(2, 'Achat /MAXI', '45.67', ''), row(3, 'Paie /TEST', '', '500.00')].join('\n'),
+      false,
+    )!;
+    expect(s.rows.map((r) => readLine(r, s.mapping))).toMatchObject([
+      { description: 'Achat /CAFE TEST, MTL', kind: 'expense', amountCents: 1200 },
+      { kind: 'expense', amountCents: 4567 },
+      { kind: 'income', amountCents: 50000 },
+    ]);
+  });
+
+  it('ne recolle pas une cellule vide en trop', () => {
+    const s = readStatement('2026-12-01,LYFT,18.50\n2026-12-02,OPUS,10.00\n2026-12-03,FIZZ,32.83,', true)!;
+    expect(readLine(s.rows[2]!, s.mapping)).toMatchObject({ description: 'FIZZ', amountCents: 3283 });
+  });
+
+  it('refuse un fichier sans date', () => {
+    expect(readStatement('bonjour,ceci', false)).toBeNull();
+    expect(readStatement('', false)).toBeNull();
   });
 });
 
