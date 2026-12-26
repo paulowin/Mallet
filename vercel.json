@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "rewrites": [
-    { "source": "/__/auth/:path*", "destination": "https://TON-PROJET.firebaseapp.com/__/auth/:path*" },
+    { "source": "/__/auth/:path*", "destination": "https://mallet-45fd3.firebaseapp.com/__/auth/:path*" },
     { "source": "/((?!__/|assets/).*)", "destination": "/index.html" }
   ]
 }
