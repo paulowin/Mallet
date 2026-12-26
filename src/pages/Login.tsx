@@ -32,7 +32,7 @@ export function Login({ error }: { error?: string }) {
           <span className="h-24 rounded-full bg-brand-yellow" />
         </div>
         <h1 className="mt-10 text-3xl leading-tight font-extrabold">Mallet</h1>
-        <p className="mt-2 text-white/70">Tes finances d'étudiant, simplement : dépenses, budgets, prêts, objectifs et heures.</p>
+        <p className="mt-2 text-white/70">Tes finances d'étudiant, simplement : dépenses, budgets, prêts et objectifs.</p>
 
         {!isFirebaseConfigured ? (
           <p role="alert" className="mt-8 rounded-2xl bg-white/10 p-4 text-sm">

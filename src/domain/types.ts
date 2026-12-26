@@ -117,38 +117,9 @@ export interface GoalEntry {
 
 export type GoalEntryInput = Pick<GoalEntry, 'type' | 'amountCents' | 'date'>;
 
-export interface Job {
-  id: string;
-  name: string;
-  /** Sur le campus : ne compte pas dans la limite de 24 h. */
-  onCampus: boolean;
-  createdAt: number;
-}
-
-export type JobInput = Pick<Job, 'name' | 'onCampus'>;
-
-/** Heures travaillées un jour donné. */
-export interface WorkEntry {
-  id: string;
-  jobId: string;
-  date: string;
-  minutes: number;
-  note?: string;
-  createdAt: number;
-}
-
-export type WorkEntryInput = Pick<WorkEntry, 'jobId' | 'date' | 'minutes' | 'note'>;
-
-/** Congé scolaire, premier et dernier jour inclus. */
-export interface BreakPeriod {
-  start: string;
-  end: string;
-}
-
 export interface Settings {
   xofPerCad: number;
   loanCapCents: number;
   seedVersion: number;
   lastBackupAt?: number;
-  breakPeriods?: BreakPeriod[];
 }

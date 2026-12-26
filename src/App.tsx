@@ -3,7 +3,6 @@ import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider, useAuth } from './hooks/AuthProvider';
 import { Goals } from './pages/Goals';
 import { Home } from './pages/Home';
-import { Hours } from './pages/Hours';
 import { Loans } from './pages/Loans';
 import { Login } from './pages/Login';
 import { More } from './pages/More';
@@ -26,7 +25,6 @@ function Gate() {
         <Route path="objectifs" element={<Goals />} />
         <Route path="plus" element={<More />} />
         <Route path="plus/depenses-fixes" element={<RecurringPage />} />
-        <Route path="plus/heures" element={<Hours />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

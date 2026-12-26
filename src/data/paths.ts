@@ -10,8 +10,6 @@ export type UserCollection =
   | 'pretsMouvements'
   | 'objectifs'
   | 'objectifsVersements'
-  | 'heures'
-  | 'emplois'
   | 'reglesImport'
   | 'parametres';
 

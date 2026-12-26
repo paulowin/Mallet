@@ -60,30 +60,13 @@ service cloud.firestore {
         && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
     }
 
-    function isValidJob(d) {
-      return d.name is string && d.name.size() > 0 && d.name.size() <= 60 && d.onCampus is bool;
-    }
-
-    // Heures travaillées un jour donné (24 h au maximum).
-    function isValidWorkEntry(d) {
-      return d.jobId is string
-        && d.minutes is int
-        && d.minutes > 0
-        && d.minutes <= 1440
-        && d.date is string
-        && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-        && (!('note' in d) || (d.note is string && d.note.size() <= 500));
-    }
-
     match /users/{uid}/{collection}/{document=**} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
         && (collection != 'transactions' || isValidTransaction(request.resource.data))
         && (collection != 'pretsMouvements' || isValidLoanEntry(request.resource.data))
         && (collection != 'objectifs' || isValidGoal(request.resource.data))
-        && (collection != 'objectifsVersements' || isValidGoalEntry(request.resource.data))
-        && (collection != 'emplois' || isValidJob(request.resource.data))
-        && (collection != 'heures' || isValidWorkEntry(request.resource.data));
+        && (collection != 'objectifsVersements' || isValidGoalEntry(request.resource.data));
     }
 
     // Par défaut, tout ce qui n'est pas couvert ci-dessus est refusé.

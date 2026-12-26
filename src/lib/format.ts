@@ -1,4 +1,4 @@
-import { addDays, parseIsoDate, todayIso, toIsoDate } from '../domain/dates';
+import { parseIsoDate, todayIso, toIsoDate } from '../domain/dates';
 
 const cad = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' });
 const xof = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 });
@@ -38,16 +38,6 @@ export function formatDate(iso: string): string {
   return parseIsoDate(iso)
     .toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' })
     .replace(/^1 /, '1er ');
-}
-
-/** '2026-11-30' → « 30 nov. – 6 déc. 2026 ». */
-export function formatWeekLabel(monday: string): string {
-  const short = (iso: string, year: boolean) =>
-    parseIsoDate(iso)
-      .toLocaleDateString('fr-CA', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) })
-      .replace(/^1 /, '1er ');
-  const sunday = addDays(monday, 6);
-  return `${short(monday, monday.slice(0, 4) !== sunday.slice(0, 4))} – ${short(sunday, true)}`;
 }
 
 /** '2026-11' → « novembre 2026 ». */

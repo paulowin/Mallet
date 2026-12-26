@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { signOut } from '../data/auth';
 import { useUser } from '../hooks/AuthProvider';
 
-/** Menu « Plus » : dépenses fixes, heures, import CSV, paramètres et compte. */
+/** Menu « Plus » : dépenses fixes, import CSV, paramètres et compte. */
 export function More() {
   const user = useUser();
   return (
@@ -14,13 +14,6 @@ export function More() {
           <Link to="/plus/depenses-fixes" className="flex items-center gap-3 rounded-2xl bg-card p-4 font-semibold">
             <span aria-hidden>📌</span>
             <span className="flex-1">Dépenses fixes</span>
-            <ChevronRight size={18} className="text-muted" />
-          </Link>
-        </li>
-        <li>
-          <Link to="/plus/heures" className="flex items-center gap-3 rounded-2xl bg-card p-4 font-semibold">
-            <span aria-hidden>⏱️</span>
-            <span className="flex-1">Heures de travail</span>
             <ChevronRight size={18} className="text-muted" />
           </Link>
         </li>
