@@ -1,4 +1,4 @@
-import { deleteDoc, doc, onSnapshot, writeBatch } from 'firebase/firestore';
+import { deleteDoc, deleteField, doc, onSnapshot, updateDoc, writeBatch } from 'firebase/firestore';
 import type { LoanEntry, LoanEntryInput, LoanPerson } from '../../domain/types';
 import { db } from '../firebase';
 import { userCol, userDoc } from '../paths';
@@ -45,6 +45,18 @@ export function addLoanEntry(uid: string, person: { id: string } | { newName: st
   };
   batch.set(doc(userCol(uid, 'pretsMouvements')), entry);
   fireAndForget(batch.commit(), "l'ajout du prêt");
+}
+
+export function updateLoanEntry(uid: string, id: string, input: LoanEntryInput): void {
+  fireAndForget(
+    updateDoc(userDoc(uid, 'pretsMouvements', id), {
+      type: input.type,
+      amountCents: input.amountCents,
+      date: input.date,
+      note: input.note?.trim() || deleteField(),
+    }),
+    'la modification du mouvement',
+  );
 }
 
 export function deleteLoanEntry(uid: string, id: string): void {

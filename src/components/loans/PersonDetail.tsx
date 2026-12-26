@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 import { deleteLoanEntry, deleteLoanPerson } from '../../data/repositories/loans';
 import type { PersonBalance } from '../../domain/loans';
 import type { LoanEntry } from '../../domain/types';
@@ -8,11 +8,12 @@ import { formatCad, formatDayLabel } from '../../lib/format';
 interface Props {
   balance: PersonBalance;
   onAdd: (type: LoanEntry['type']) => void;
+  onEdit: (entry: LoanEntry) => void;
   onDeleted: () => void;
 }
 
 /** Historique d'une personne : prêts, remboursements et solde. */
-export function PersonDetail({ balance, onAdd, onDeleted }: Props) {
+export function PersonDetail({ balance, onAdd, onEdit, onDeleted }: Props) {
   const { uid } = useUser();
   const { person, entries, lentCents, repaidCents, dueCents } = balance;
 
@@ -52,18 +53,26 @@ export function PersonDetail({ balance, onAdd, onDeleted }: Props) {
       ) : (
         <ul className="divide-y divide-line">
           {entries.map((e) => (
-            <li key={e.id} className="flex items-center gap-3 py-2.5">
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{e.type === 'loan' ? 'Prêt' : 'Remboursement'}</span>
-                <span className="block truncate text-sm text-muted">
-                  <span className="inline-block first-letter:uppercase">{formatDayLabel(e.date)}</span>
-                  {e.note && ` · ${e.note}`}
+            <li key={e.id} className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => onEdit(e)}
+                aria-label={`Modifier le mouvement de ${formatCad(e.amountCents)}`}
+                className="flex min-w-0 flex-1 items-center gap-3 py-2.5 text-left"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{e.type === 'loan' ? 'Prêt' : 'Remboursement'}</span>
+                  <span className="block truncate text-sm text-muted">
+                    <span className="inline-block first-letter:uppercase">{formatDayLabel(e.date)}</span>
+                    {e.note && ` · ${e.note}`}
+                  </span>
                 </span>
-              </span>
-              <span className={`tabular font-bold ${e.type === 'loan' ? '' : 'text-income'}`}>
-                {e.type === 'loan' ? '' : '−'}
-                {formatCad(e.amountCents)}
-              </span>
+                <span className={`tabular font-bold ${e.type === 'loan' ? '' : 'text-income'}`}>
+                  {e.type === 'loan' ? '' : '−'}
+                  {formatCad(e.amountCents)}
+                </span>
+                <Pencil size={16} className="shrink-0 text-muted" aria-hidden />
+              </button>
               <button
                 type="button"
                 onClick={() => removeEntry(e)}

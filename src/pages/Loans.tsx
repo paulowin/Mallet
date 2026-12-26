@@ -13,6 +13,7 @@ type Mode =
   | { type: 'closed' }
   | { type: 'cap' }
   | { type: 'person'; personId: string }
+  | { type: 'edit'; personId: string; entry: LoanEntry }
   | { type: 'entry'; personId?: string; entryType: LoanEntry['type'] };
 
 export function Loans() {
@@ -113,7 +114,20 @@ export function Loans() {
           <PersonDetail
             balance={selected}
             onAdd={(entryType) => setMode({ type: 'entry', personId: selected.person.id, entryType })}
+            onEdit={(entry) => setMode({ type: 'edit', personId: selected.person.id, entry })}
             onDeleted={close}
+          />
+        )}
+      </Sheet>
+      <Sheet open={mode.type === 'edit'} title="Modifier le mouvement" onClose={close}>
+        {mode.type === 'edit' && (
+          <LoanEntryForm
+            balances={balances}
+            owedCents={owedCents}
+            capCents={capCents}
+            initialPersonId={mode.personId}
+            entry={mode.entry}
+            onDone={() => setMode({ type: 'person', personId: mode.personId })}
           />
         )}
       </Sheet>
