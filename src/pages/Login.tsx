@@ -2,6 +2,13 @@ import { useState } from 'react';
 import { signInWithGoogle } from '../data/auth';
 import { isFirebaseConfigured } from '../data/firebase';
 
+const MESSAGES: Record<string, string> = {
+  'auth/popup-blocked':
+    'Ton navigateur a bloqué la fenêtre Google. Autorise les fenêtres pop-up pour ce site (icône dans la barre d’adresse), puis réessaie.',
+  'auth/network-request-failed': 'Pas de réseau. Vérifie ta connexion, puis réessaie.',
+  'auth/unauthorized-domain': 'Cette adresse n’est pas autorisée dans Firebase. Utilise l’adresse principale de l’app.',
+};
+
 /** Écran de connexion, inspiré de l'écran d'accueil sombre de Financy. */
 export function Login({ error }: { error?: string }) {
   const [busy, setBusy] = useState(false);
@@ -15,7 +22,7 @@ export function Login({ error }: { error?: string }) {
     } catch (e) {
       const code = (e as { code?: string }).code;
       if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
-        setLocalError(e instanceof Error ? e.message : String(e));
+        setLocalError((code && MESSAGES[code]) ?? (e instanceof Error ? e.message : String(e)));
       }
     } finally {
       setBusy(false);

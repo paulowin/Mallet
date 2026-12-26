@@ -16,10 +16,18 @@ provider.setCustomParameters({ prompt: 'select_account' });
 /**
  * Popup sur ordinateur et dans Safari ; redirection dans la PWA installée,
  * où les popups ne reviennent pas vers l'app.
+ * Si le navigateur bloque la popup, on passe aussi par la redirection. Elle ne marche que
+ * si la page de connexion est sur le même domaine que l'app, donc pas sur localhost.
  */
 export async function signInWithGoogle(): Promise<void> {
-  if (isStandalone()) await signInWithRedirect(auth, provider);
-  else await signInWithPopup(auth, provider);
+  if (isStandalone()) return signInWithRedirect(auth, provider);
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    const blocked = (e as { code?: string }).code === 'auth/popup-blocked';
+    if (!blocked || auth.config.authDomain !== window.location.host) throw e;
+    await signInWithRedirect(auth, provider);
+  }
 }
 
 export function signOut(): Promise<void> {
