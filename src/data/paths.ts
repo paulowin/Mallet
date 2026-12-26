@@ -7,6 +7,7 @@ export type UserCollection =
   | 'categories'
   | 'depensesFixes'
   | 'prets'
+  | 'pretsMouvements'
   | 'objectifs'
   | 'heures'
   | 'emplois'

@@ -3,6 +3,7 @@ import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider, useAuth } from './hooks/AuthProvider';
 import { ComingSoon } from './pages/ComingSoon';
 import { Home } from './pages/Home';
+import { Loans } from './pages/Loans';
 import { Login } from './pages/Login';
 import { More } from './pages/More';
 import { RecurringPage } from './pages/RecurringPage';
@@ -20,7 +21,7 @@ function Gate() {
       <Route element={<AppLayout />}>
         <Route index element={<Home />} />
         <Route path="transactions" element={<Transactions />} />
-        <Route path="prets" element={<ComingSoon title="Prêts" step="Prêts" />} />
+        <Route path="prets" element={<Loans />} />
         <Route path="objectifs" element={<ComingSoon title="Objectifs" step="Objectifs" />} />
         <Route path="plus" element={<More />} />
         <Route path="plus/depenses-fixes" element={<RecurringPage />} />

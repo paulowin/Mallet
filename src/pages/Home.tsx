@@ -5,6 +5,7 @@ import { BudgetEditor } from '../components/dashboard/BudgetEditor';
 import { BudgetList } from '../components/dashboard/BudgetList';
 import { ExpenseDonut } from '../components/dashboard/ExpenseDonut';
 import { MonthComparison } from '../components/dashboard/MonthComparison';
+import { OwedCard } from '../components/loans/OwedCard';
 import { TransactionList } from '../components/transactions/TransactionList';
 import { useTransactionSheets } from '../components/transactions/useTransactionSheets';
 import { Fab } from '../components/ui/Fab';
@@ -88,6 +89,8 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <OwedCard />
 
       <Section title="Dépenses par catégorie">
         <ExpenseDonut slices={summary.slices} totalCents={totals.expenseCents} categoryById={categoryById} />

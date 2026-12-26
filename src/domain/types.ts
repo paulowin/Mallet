@@ -73,6 +73,25 @@ export type TransactionInput = Pick<
   'kind' | 'amountCents' | 'originalAmountXof' | 'rateUsed' | 'date' | 'categoryId' | 'accountId' | 'note'
 >;
 
+export interface LoanPerson {
+  id: string;
+  name: string;
+  createdAt: number;
+}
+
+/** Un prêt accordé, ou un remboursement reçu. */
+export interface LoanEntry {
+  id: string;
+  personId: string;
+  type: 'loan' | 'repayment';
+  amountCents: number;
+  date: string;
+  note?: string;
+  createdAt: number;
+}
+
+export type LoanEntryInput = Pick<LoanEntry, 'type' | 'amountCents' | 'date' | 'note'>;
+
 export interface Settings {
   xofPerCad: number;
   loanCapCents: number;
