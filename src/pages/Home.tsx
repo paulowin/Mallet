@@ -5,6 +5,7 @@ import { BudgetEditor } from '../components/dashboard/BudgetEditor';
 import { BudgetList } from '../components/dashboard/BudgetList';
 import { ExpenseDonut } from '../components/dashboard/ExpenseDonut';
 import { MonthComparison } from '../components/dashboard/MonthComparison';
+import { HoursAlert } from '../components/hours/HoursAlert';
 import { OwedCard } from '../components/loans/OwedCard';
 import { TransactionList } from '../components/transactions/TransactionList';
 import { useTransactionSheets } from '../components/transactions/useTransactionSheets';
@@ -65,6 +66,8 @@ export function Home() {
           </p>
         </div>
       )}
+
+      <HoursAlert />
 
       {/* Carte de solde, inspirée de la carte « Total Balance » de Financy */}
       <section className="relative mt-3 overflow-hidden rounded-3xl bg-hero p-5 text-white">

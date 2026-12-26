@@ -17,7 +17,13 @@ export function More() {
             <ChevronRight size={18} className="text-muted" />
           </Link>
         </li>
-        <li className="rounded-2xl bg-card p-4 text-muted">⏱️ Heures de travail · bientôt</li>
+        <li>
+          <Link to="/plus/heures" className="flex items-center gap-3 rounded-2xl bg-card p-4 font-semibold">
+            <span aria-hidden>⏱️</span>
+            <span className="flex-1">Heures de travail</span>
+            <ChevronRight size={18} className="text-muted" />
+          </Link>
+        </li>
         <li className="rounded-2xl bg-card p-4 text-muted">📥 Import CSV Desjardins · bientôt</li>
         <li className="rounded-2xl bg-card p-4 text-muted">⚙️ Paramètres et sauvegarde · bientôt</li>
       </ul>

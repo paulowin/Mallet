@@ -42,6 +42,18 @@ export function daysInMonth(month: string): number {
   return new Date(y!, m!, 0).getDate();
 }
 
+/** Ajoute n jours (n peut être négatif). */
+export function addDays(iso: string, n: number): string {
+  const d = parseIsoDate(iso);
+  return toIsoDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n));
+}
+
+/** Lundi de la semaine qui contient cette date (semaine du lundi au dimanche). */
+export function weekStart(iso: string): string {
+  const day = parseIsoDate(iso).getDay(); // 0 = dimanche
+  return addDays(iso, -((day + 6) % 7));
+}
+
 export function isValidIsoDate(iso: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
   return toIsoDate(parseIsoDate(iso)) === iso;

@@ -13,7 +13,7 @@ Firestore garde une copie locale des données : l'app fonctionne hors ligne et s
 - [x] 3. Dépenses fixes
 - [x] 4. Prêts
 - [x] 5. Objectifs d'épargne
-- [ ] 6. Heures de travail hors campus
+- [x] 6. Heures de travail hors campus
 - [ ] 7. Import CSV Desjardins
 - [ ] 8. PWA, déploiement Vercel, installation sur iPhone
 - [ ] 9. Sauvegarde JSON
