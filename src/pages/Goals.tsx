@@ -63,7 +63,7 @@ export function Goals() {
         )}
       </div>
       <p className="mt-4 pr-20 text-xs text-muted">
-        L'argent mis de côté ne compte pas comme une dépense et ne change pas le solde du mois.
+        L'argent mis de côté n'est pas une dépense. Il est déduit du « Reste à dépenser » sur l'accueil.
       </p>
 
       <Fab onClick={() => setMode({ type: 'new' })} label="Nouvel objectif" />

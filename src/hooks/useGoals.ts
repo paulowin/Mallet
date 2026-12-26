@@ -16,6 +16,6 @@ export function useGoals() {
 
   return useMemo(() => {
     const list = allGoalProgress(goals ?? [], entries ?? []);
-    return { list, totals: goalTotals(list), loading: !error && (goals === null || entries === null), error };
+    return { list, entries: entries ?? [], totals: goalTotals(list), loading: !error && (goals === null || entries === null), error };
   }, [goals, entries, error]);
 }

@@ -91,6 +91,13 @@ export function allGoalProgress(
     );
 }
 
+/** Argent mis de côté pendant un mois, retraits déduits. Négatif si on a plus retiré que versé. */
+export function savedInMonth(entries: readonly GoalEntry[], month: string): number {
+  return entries
+    .filter((e) => monthOf(e.date) === month)
+    .reduce((sum, e) => sum + (e.type === 'deposit' ? e.amountCents : -e.amountCents), 0);
+}
+
 export interface GoalTotals {
   savedCents: number;
   monthlyCents: number;

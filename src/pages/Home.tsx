@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, CircleAlert } from 'lucide-react';
+import { ArrowDown, ArrowUp, CircleAlert, PiggyBank, Wallet } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BudgetEditor } from '../components/dashboard/BudgetEditor';
@@ -12,8 +12,10 @@ import { Fab } from '../components/ui/Fab';
 import { MonthSwitcher } from '../components/ui/MonthSwitcher';
 import { Sheet } from '../components/ui/Sheet';
 import { currentMonth } from '../domain/dates';
+import { savedInMonth } from '../domain/goals';
 import { useUser } from '../hooks/AuthProvider';
 import { useSharedData } from '../hooks/DataProvider';
+import { useGoals } from '../hooks/useGoals';
 import { useMonthSummary } from '../hooks/useMonthSummary';
 import { formatCad, formatMonthLabel } from '../lib/format';
 
@@ -30,6 +32,8 @@ export function Home() {
   const summary = useMonthSummary(month);
   const sheets = useTransactionSheets();
   const { totals } = summary;
+  const savedCents = savedInMonth(useGoals().entries, month);
+  const leftCents = totals.balanceCents - savedCents;
   const firstName = user.displayName?.split(' ')[0] ?? '';
 
   return (
@@ -88,6 +92,24 @@ export function Home() {
             <p className="tabular font-bold">{formatCad(totals.expenseCents)}</p>
           </div>
         </div>
+        {savedCents !== 0 && (
+          <>
+            <Link to="/objectifs" className="flex items-center gap-2 bg-hero p-4">
+              <PiggyBank className="shrink-0 text-brand-lavender" size={22} aria-hidden />
+              <div>
+                <p className="text-xs text-white/70">{savedCents > 0 ? 'Mis de côté' : "Repris de l'épargne"}</p>
+                <p className="tabular font-bold">{formatCad(Math.abs(savedCents))}</p>
+              </div>
+            </Link>
+            <div className="flex items-center gap-2 bg-hero p-4">
+              <Wallet className="shrink-0 text-brand-yellow" size={22} aria-hidden />
+              <div>
+                <p className="text-xs text-white/70">Reste à dépenser</p>
+                <p className={`tabular font-bold ${leftCents < 0 ? 'text-brand-pink' : ''}`}>{formatCad(leftCents)}</p>
+              </div>
+            </div>
+          </>
+        )}
       </section>
 
       <OwedCard />

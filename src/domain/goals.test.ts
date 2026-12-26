@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allGoalProgress, goalProgress, goalTotals, savingMonthsLeft } from './goals';
+import { allGoalProgress, goalProgress, goalTotals, savedInMonth, savingMonthsLeft } from './goals';
 import type { Goal, GoalEntry } from './types';
 
 const TODAY = '2026-12-26';
@@ -69,6 +69,20 @@ describe('goalProgress', () => {
   it('gère sans date et date passée', () => {
     expect(goalProgress(goal({ deadline: undefined }), [], TODAY)).toMatchObject({ status: 'open', monthlyCents: 0 });
     expect(goalProgress(goal({ deadline: '2026-12-01' }), [], TODAY)).toMatchObject({ status: 'overdue', monthlyCents: 0 });
+  });
+});
+
+describe('savedInMonth', () => {
+  it('additionne les versements du mois, tous objectifs confondus, moins les retraits', () => {
+    const entries = [
+      entry(40000, '2026-12-01'),
+      entry(10000, '2026-12-31', 'deposit', 'autre'),
+      entry(5000, '2026-12-15', 'withdrawal'),
+      entry(99900, '2026-11-30'),
+    ];
+    expect(savedInMonth(entries, '2026-12')).toBe(45000);
+    expect(savedInMonth([entry(5000, '2026-12-15', 'withdrawal')], '2026-12')).toBe(-5000);
+    expect(savedInMonth(entries, '2027-01')).toBe(0);
   });
 });
 
