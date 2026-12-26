@@ -1,6 +1,6 @@
 import { getDoc, writeBatch } from 'firebase/firestore';
 import { addMonths, currentMonth } from '../domain/dates';
-import { DEFAULT_CATEGORIES, DEFAULT_GOALS, DEFAULT_RECURRING, DEFAULT_SETTINGS, SEED_VERSION } from '../domain/defaults';
+import { DEFAULT_CATEGORIES, DEFAULT_GOALS, DEFAULT_IMPORT_RULES, DEFAULT_RECURRING, DEFAULT_SETTINGS, SEED_VERSION } from '../domain/defaults';
 import { db } from './firebase';
 import { settingsDoc, userDoc } from './paths';
 
@@ -40,6 +40,11 @@ export async function ensureSeeded(uid: string): Promise<void> {
   if (current < 3) {
     DEFAULT_GOALS.forEach(({ id, ...goal }, i) =>
       batch.set(userDoc(uid, 'objectifs', id), { ...goal, createdAt: Date.now() + i }, { merge: true }),
+    );
+  }
+  if (current < 4) {
+    DEFAULT_IMPORT_RULES.forEach(({ id, ...rule }, i) =>
+      batch.set(userDoc(uid, 'reglesImport', id), { ...rule, createdAt: Date.now() + i }, { merge: true }),
     );
   }
   batch.set(ref, { seedVersion: SEED_VERSION }, { merge: true });

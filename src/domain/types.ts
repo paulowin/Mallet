@@ -117,6 +117,18 @@ export interface GoalEntry {
 
 export type GoalEntryInput = Pick<GoalEntry, 'type' | 'amountCents' | 'date'>;
 
+/** Règle appliquée aux lignes d'un relevé importé. */
+export interface ImportRule {
+  id: string;
+  /** Un seul mot-clé trouvé suffit. « * » remplace n'importe quel texte. */
+  keywords: string[];
+  action: 'categorize' | 'ignore';
+  categoryId?: string;
+  createdAt: number;
+}
+
+export type ImportRuleInput = Pick<ImportRule, 'keywords' | 'action' | 'categoryId'>;
+
 export interface Settings {
   xofPerCad: number;
   loanCapCents: number;

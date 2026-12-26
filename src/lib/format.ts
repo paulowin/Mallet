@@ -40,6 +40,13 @@ export function formatDate(iso: string): string {
     .replace(/^1 /, '1er ');
 }
 
+/** '2026-12-07' → « 7 déc. 2026 ». */
+export function formatShortDate(iso: string): string {
+  return parseIsoDate(iso)
+    .toLocaleDateString('fr-CA', { day: 'numeric', month: 'short', year: 'numeric' })
+    .replace(/^1 /, '1er ');
+}
+
 /** '2026-11' → « novembre 2026 ». */
 export function formatMonthLabel(month: string): string {
   return parseIsoDate(`${month}-01`).toLocaleDateString('fr-CA', { month: 'long', year: 'numeric' });

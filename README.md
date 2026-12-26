@@ -13,7 +13,7 @@ Firestore garde une copie locale des données : l'app fonctionne hors ligne et s
 - [x] 3. Dépenses fixes
 - [x] 4. Prêts
 - [x] 5. Objectifs d'épargne
-- [ ] 6. Import CSV Desjardins
+- [x] 6. Import CSV Desjardins
 - [ ] 7. PWA, déploiement Vercel, installation sur iPhone
 - [ ] 8. Sauvegarde JSON
 
@@ -116,11 +116,11 @@ src/
 └─ lib/           mise en forme (1 234,56 $, dates en français), préférences de l'appareil
 ```
 
-Toutes les données d'un utilisateur sont dans `users/{uid}/` : `transactions`, `categories`, `parametres/general`, puis `depensesFixes`, `prets` (personnes), `pretsMouvements` (prêts et remboursements), `objectifs`, `objectifsVersements` et `reglesImport` au fil des étapes.
+Toutes les données d'un utilisateur sont dans `users/{uid}/` : `transactions`, `categories`, `parametres/general`, puis `depensesFixes`, `prets` (personnes), `pretsMouvements` (prêts et remboursements), `objectifs`, `objectifsVersements` et `reglesImport`.
 
 ## Déploiement sur Vercel et installation sur iPhone
 
-Ces sections arrivent à l'étape 8 (PWA).
+Ces sections arrivent à l'étape 7 (PWA).
 
 ## Confidentialité
 

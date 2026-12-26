@@ -1,6 +1,8 @@
-import { deleteDoc, deleteField, doc, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore';
+import { deleteDoc, deleteField, doc, getDocs, onSnapshot, query, setDoc, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { monthOf } from '../../domain/dates';
-import type { Transaction, TransactionInput } from '../../domain/types';
+import type { ImportRow } from '../../domain/importer';
+import type { AccountId, Transaction, TransactionInput } from '../../domain/types';
+import { db } from '../firebase';
 import { userCol, userDoc } from '../paths';
 import { fireAndForget, type LiveResult } from './common';
 
@@ -38,6 +40,36 @@ export function addTransaction(uid: string, input: TransactionInput): string {
   };
   fireAndForget(setDoc(ref, tx), "l'ajout de la transaction");
   return ref.id;
+}
+
+/** Toutes les transactions, pour repérer les doublons d'un import. */
+export async function getAllTransactions(uid: string): Promise<Transaction[]> {
+  const snap = await getDocs(userCol(uid, 'transactions'));
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<Transaction, 'id'>), id: d.id }));
+}
+
+/** Enregistre les lignes choisies d'un relevé. Un lot Firestore est limité à 500 écritures. */
+export function importTransactions(uid: string, accountId: AccountId, rows: readonly ImportRow[]): void {
+  const now = Date.now();
+  for (let i = 0; i < rows.length; i += 400) {
+    const batch = writeBatch(db);
+    rows.slice(i, i + 400).forEach((r, j) => {
+      const tx: Omit<Transaction, 'id'> = {
+        kind: r.kind,
+        amountCents: r.amountCents,
+        date: r.date,
+        month: monthOf(r.date),
+        categoryId: r.categoryId,
+        accountId,
+        note: r.description || undefined,
+        source: 'import',
+        createdAt: now + i + j,
+        updatedAt: now,
+      };
+      batch.set(userDoc(uid, 'transactions', r.id), tx);
+    });
+    fireAndForget(batch.commit(), "l'import du relevé");
+  }
 }
 
 export function updateTransaction(uid: string, id: string, input: TransactionInput): void {

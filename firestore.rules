@@ -60,13 +60,21 @@ service cloud.firestore {
         && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
     }
 
+    function isValidImportRule(d) {
+      return d.keywords is list
+        && d.keywords.size() > 0
+        && d.keywords.size() <= 50
+        && (d.action == 'ignore' || (d.action == 'categorize' && d.categoryId is string));
+    }
+
     match /users/{uid}/{collection}/{document=**} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
         && (collection != 'transactions' || isValidTransaction(request.resource.data))
         && (collection != 'pretsMouvements' || isValidLoanEntry(request.resource.data))
         && (collection != 'objectifs' || isValidGoal(request.resource.data))
-        && (collection != 'objectifsVersements' || isValidGoalEntry(request.resource.data));
+        && (collection != 'objectifsVersements' || isValidGoalEntry(request.resource.data))
+        && (collection != 'reglesImport' || isValidImportRule(request.resource.data));
     }
 
     // Par défaut, tout ce qui n'est pas couvert ci-dessus est refusé.

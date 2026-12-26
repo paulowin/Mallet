@@ -1,4 +1,4 @@
-import type { Account, AccountId, Category, GoalInput, RecurringInput, Settings, TxKind } from './types';
+import type { Account, AccountId, Category, GoalInput, ImportRuleInput, RecurringInput, Settings, TxKind } from './types';
 
 /** Palette de marque (guide de style Financy). */
 export const BRAND = {
@@ -120,8 +120,20 @@ export const DEFAULT_GOALS: readonly (GoalInput & { id: string })[] = [
   { id: 'coussin-urgence', name: "Coussin d'urgence", icon: '🛟', targetCents: 100000 },
 ];
 
+/** Règles d'import préremplies (modifiables et supprimables dans l'app). */
+export const DEFAULT_IMPORT_RULES: readonly (ImportRuleInput & { id: string })[] = [
+  { id: 'paiement-carte', keywords: ['PAIEMENT CAISSE', 'PAIEMENT FACTURE*MASTERCARD'], action: 'ignore' },
+  { id: 'loyer', keywords: ['U DE M RESIDENCE', 'UDEM WEB RESIDENCES'], action: 'categorize', categoryId: 'dep-loyer' },
+  { id: 'epicerie', keywords: ['DOLLARAMA', 'MAXI'], action: 'categorize', categoryId: 'dep-epicerie' },
+  { id: 'telephone', keywords: ['FIZZ'], action: 'categorize', categoryId: 'dep-telephone' },
+  { id: 'transport', keywords: ['OPUS', 'STM'], action: 'categorize', categoryId: 'dep-transport' },
+  { id: 'uber', keywords: ['UBER', 'LYFT'], action: 'categorize', categoryId: 'dep-uber' },
+  { id: 'abonnements', keywords: ['ANTHROPIC', 'OPENAI'], action: 'categorize', categoryId: 'dep-abonnements' },
+  { id: 'scolarite', keywords: ['POLYTECHNIQUE'], action: 'categorize', categoryId: 'dep-scolarite' },
+];
+
 /** Incrémenter à chaque étape qui ajoute des données par défaut. */
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 export const DEFAULT_SETTINGS: Settings = {
   xofPerCad: 440,
