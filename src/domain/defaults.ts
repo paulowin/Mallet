@@ -1,4 +1,4 @@
-import type { Account, AccountId, Category, RecurringInput, Settings, TxKind } from './types';
+import type { Account, AccountId, Category, GoalInput, RecurringInput, Settings, TxKind } from './types';
 
 /** Palette de marque (guide de style Financy). */
 export const BRAND = {
@@ -113,8 +113,15 @@ export const DEFAULT_RECURRING: readonly (RecurringInput & { id: string })[] = [
   },
 ];
 
+/** Objectifs d'épargne préremplis (modifiables et supprimables dans l'app). */
+export const DEFAULT_GOALS: readonly (GoalInput & { id: string })[] = [
+  { id: 'frais-poly-h2027', name: 'Frais Poly hiver 2027', icon: '🎓', targetCents: 200000, deadline: '2027-03-01' },
+  { id: 'voyage-france', name: 'Voyage France', icon: '✈️', targetCents: 150000, deadline: '2027-02-15' },
+  { id: 'coussin-urgence', name: "Coussin d'urgence", icon: '🛟', targetCents: 100000 },
+];
+
 /** Incrémenter à chaque étape qui ajoute des données par défaut. */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 export const DEFAULT_SETTINGS: Settings = {
   xofPerCad: 440,

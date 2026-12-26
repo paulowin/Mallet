@@ -12,7 +12,7 @@ Firestore garde une copie locale des données : l'app fonctionne hors ligne et s
 - [x] 2. Vue mensuelle : graphique, budgets, comparaison avec le mois précédent
 - [x] 3. Dépenses fixes
 - [x] 4. Prêts
-- [ ] 5. Objectifs d'épargne
+- [x] 5. Objectifs d'épargne
 - [ ] 6. Heures de travail hors campus
 - [ ] 7. Import CSV Desjardins
 - [ ] 8. PWA, déploiement Vercel, installation sur iPhone
@@ -117,7 +117,7 @@ src/
 └─ lib/           mise en forme (1 234,56 $, dates en français), préférences de l'appareil
 ```
 
-Toutes les données d'un utilisateur sont dans `users/{uid}/` : `transactions`, `categories`, `parametres/general`, puis `depensesFixes`, `prets` (personnes), `pretsMouvements` (prêts et remboursements), `objectifs`, `heures`, `emplois` et `reglesImport` au fil des étapes.
+Toutes les données d'un utilisateur sont dans `users/{uid}/` : `transactions`, `categories`, `parametres/general`, puis `depensesFixes`, `prets` (personnes), `pretsMouvements` (prêts et remboursements), `objectifs`, `objectifsVersements`, `heures`, `emplois` et `reglesImport` au fil des étapes.
 
 ## Déploiement sur Vercel et installation sur iPhone
 

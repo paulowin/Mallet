@@ -33,6 +33,13 @@ export function formatDayLabel(iso: string, now: Date = new Date()): string {
   });
 }
 
+/** '2027-03-01' → « 1er mars 2027 ». */
+export function formatDate(iso: string): string {
+  return parseIsoDate(iso)
+    .toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' })
+    .replace(/^1 /, '1er ');
+}
+
 /** '2026-11' → « novembre 2026 ». */
 export function formatMonthLabel(month: string): string {
   return parseIsoDate(`${month}-01`).toLocaleDateString('fr-CA', { month: 'long', year: 'numeric' });

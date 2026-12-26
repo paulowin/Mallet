@@ -9,6 +9,7 @@ export type UserCollection =
   | 'prets'
   | 'pretsMouvements'
   | 'objectifs'
+  | 'objectifsVersements'
   | 'heures'
   | 'emplois'
   | 'reglesImport'

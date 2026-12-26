@@ -92,6 +92,31 @@ export interface LoanEntry {
 
 export type LoanEntryInput = Pick<LoanEntry, 'type' | 'amountCents' | 'date' | 'note'>;
 
+/** Objectif d'épargne. */
+export interface Goal {
+  id: string;
+  name: string;
+  icon: string;
+  targetCents: number;
+  /** L'argent doit être prêt avant cette date. Absent : pas de limite. */
+  deadline?: string;
+  createdAt: number;
+}
+
+export type GoalInput = Pick<Goal, 'name' | 'icon' | 'targetCents' | 'deadline'>;
+
+/** Argent ajouté à un objectif, ou retiré. */
+export interface GoalEntry {
+  id: string;
+  goalId: string;
+  type: 'deposit' | 'withdrawal';
+  amountCents: number;
+  date: string;
+  createdAt: number;
+}
+
+export type GoalEntryInput = Pick<GoalEntry, 'type' | 'amountCents' | 'date'>;
+
 export interface Settings {
   xofPerCad: number;
   loanCapCents: number;

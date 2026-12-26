@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider, useAuth } from './hooks/AuthProvider';
-import { ComingSoon } from './pages/ComingSoon';
+import { Goals } from './pages/Goals';
 import { Home } from './pages/Home';
 import { Loans } from './pages/Loans';
 import { Login } from './pages/Login';
@@ -22,7 +22,7 @@ function Gate() {
         <Route index element={<Home />} />
         <Route path="transactions" element={<Transactions />} />
         <Route path="prets" element={<Loans />} />
-        <Route path="objectifs" element={<ComingSoon title="Objectifs" step="Objectifs" />} />
+        <Route path="objectifs" element={<Goals />} />
         <Route path="plus" element={<More />} />
         <Route path="plus/depenses-fixes" element={<RecurringPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

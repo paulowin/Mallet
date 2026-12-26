@@ -38,11 +38,35 @@ service cloud.firestore {
         && (!('note' in d) || (d.note is string && d.note.size() <= 500));
     }
 
+    // Un objectif d'épargne.
+    function isValidGoal(d) {
+      return d.name is string
+        && d.name.size() > 0
+        && d.name.size() <= 60
+        && d.targetCents is int
+        && d.targetCents > 0
+        && d.targetCents < 100000000
+        && (!('deadline' in d) || (d.deadline is string && d.deadline.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')));
+    }
+
+    // De l'argent ajouté à un objectif, ou retiré.
+    function isValidGoalEntry(d) {
+      return d.type in ['deposit', 'withdrawal']
+        && d.goalId is string
+        && d.amountCents is int
+        && d.amountCents > 0
+        && d.amountCents < 100000000
+        && d.date is string
+        && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+    }
+
     match /users/{uid}/{collection}/{document=**} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
         && (collection != 'transactions' || isValidTransaction(request.resource.data))
-        && (collection != 'pretsMouvements' || isValidLoanEntry(request.resource.data));
+        && (collection != 'pretsMouvements' || isValidLoanEntry(request.resource.data))
+        && (collection != 'objectifs' || isValidGoal(request.resource.data))
+        && (collection != 'objectifsVersements' || isValidGoalEntry(request.resource.data));
     }
 
     // Par défaut, tout ce qui n'est pas couvert ci-dessus est refusé.
