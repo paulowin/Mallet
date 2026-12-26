@@ -21,9 +21,17 @@ const env = import.meta.env;
 
 const useEmulators = env.VITE_USE_EMULATORS === 'true';
 
+/**
+ * En ligne, la page de connexion passe par le domaine de l'app (voir vercel.json) :
+ * Safari bloque la connexion quand elle vient d'un autre domaine.
+ */
+const isOnline = env.PROD && window.location.protocol === 'https:';
+
 export const firebaseConfig = {
   apiKey: env.VITE_FIREBASE_API_KEY || (useEmulators ? 'demo-key' : ''),
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || (useEmulators ? 'demo-mallet.firebaseapp.com' : ''),
+  authDomain: isOnline
+    ? window.location.host
+    : env.VITE_FIREBASE_AUTH_DOMAIN || (useEmulators ? 'demo-mallet.firebaseapp.com' : ''),
   projectId: env.VITE_FIREBASE_PROJECT_ID || (useEmulators ? 'demo-mallet' : ''),
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,

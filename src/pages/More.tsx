@@ -2,6 +2,7 @@ import { ChevronRight, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { signOut } from '../data/auth';
 import { useUser } from '../hooks/AuthProvider';
+import { isIPhone, isStandalone } from '../lib/device';
 
 /** Menu « Plus » : dépenses fixes, import CSV, paramètres et compte. */
 export function More() {
@@ -26,6 +27,14 @@ export function More() {
         </li>
         <li className="rounded-2xl bg-card p-4 text-muted">⚙️ Paramètres et sauvegarde · bientôt</li>
       </ul>
+      {isIPhone() && !isStandalone() && (
+        <div className="mt-8 rounded-2xl bg-card p-4">
+          <p className="font-semibold">📲 Installer Mallet</p>
+          <p className="mt-1 text-sm text-muted">
+            Dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Mallet s'ouvrira comme une vraie app.
+          </p>
+        </div>
+      )}
       <div className="mt-8 rounded-2xl bg-card p-4">
         <p className="text-sm text-muted">Connecté en tant que</p>
         <p className="font-semibold">{user.email}</p>

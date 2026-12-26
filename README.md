@@ -14,7 +14,7 @@ Firestore garde une copie locale des données : l'app fonctionne hors ligne et s
 - [x] 4. Prêts
 - [x] 5. Objectifs d'épargne
 - [x] 6. Import CSV Desjardins
-- [ ] 7. PWA, déploiement Vercel, installation sur iPhone
+- [x] 7. PWA, déploiement Vercel, installation sur iPhone
 - [ ] 8. Sauvegarde JSON
 
 ## Lancer le projet en local (Windows)
@@ -118,9 +118,48 @@ src/
 
 Toutes les données d'un utilisateur sont dans `users/{uid}/` : `transactions`, `categories`, `parametres/general`, puis `depensesFixes`, `prets` (personnes), `pretsMouvements` (prêts et remboursements), `objectifs`, `objectifsVersements` et `reglesImport`.
 
-## Déploiement sur Vercel et installation sur iPhone
+## Déployer sur Vercel (gratuit)
 
-Ces sections arrivent à l'étape 7 (PWA).
+Il faut avoir créé le projet Firebase et publié les règles (sections plus haut).
+
+1. **Relie la connexion à ton projet.** Dans [`vercel.json`](vercel.json), remplace `TON-PROJET` par ton `projectId`, puis envoie le changement :
+   ```powershell
+   git commit -am "Configuration Vercel"
+   git push
+   ```
+2. **Importe le dépôt.** Sur https://vercel.com, connecte-toi avec GitHub, puis **Add New → Project** et choisis `mallet`. Vercel reconnaît Vite tout seul.
+3. **Ajoute les variables.** Avant de cliquer sur **Deploy**, ouvre **Environment Variables** et colle le contenu de ton `.env.local` (les six variables `VITE_FIREBASE_…`). N'ajoute pas `VITE_USE_EMULATORS`.
+4. Clique sur **Deploy**. S'il manque quelque chose, le déploiement s'arrête et le message dit quoi corriger.
+5. **Autorise l'adresse de l'app.** Note ton domaine, par exemple `mallet-abc.vercel.app`, puis :
+   - Firebase : **Authentication → Settings → Authorized domains → Add domain**, et colle `mallet-abc.vercel.app`.
+   - Google Cloud : https://console.cloud.google.com/apis/credentials, choisis ton projet, ouvre **Web client (auto created by Google Service)** et ajoute `https://mallet-abc.vercel.app/__/auth/handler` dans **URI de redirection autorisés**.
+
+   Google peut prendre quelques minutes avant d'accepter la nouvelle adresse.
+
+Ensuite, chaque `git push` sur `main` met l'app à jour. Utilise toujours l'adresse principale : la connexion Google est refusée sur les adresses de prévisualisation de Vercel.
+
+Si tu changes une variable, relance un déploiement (**Deployments → ⋯ → Redeploy**).
+
+## Installer sur l'iPhone
+
+1. Ouvre l'adresse de l'app dans **Safari**.
+2. Touche **Partager** (le carré avec une flèche), puis **Sur l'écran d'accueil**, puis **Ajouter**.
+3. Ouvre Mallet depuis l'écran d'accueil et connecte-toi. Il faut se connecter même si tu l'étais dans Safari : iOS sépare les deux.
+
+Ouvre l'app une première fois avec du réseau. Elle marche ensuite hors ligne, et envoie tes changements au retour du réseau. Quand une nouvelle version est en ligne, un message propose de recharger.
+
+### Tester la version installable sur le PC
+
+Le mode hors ligne n'existe que dans la version de production :
+
+```powershell
+npm run build
+```
+```powershell
+npm run preview
+```
+
+Ouvre http://localhost:4173.
 
 ## Confidentialité
 

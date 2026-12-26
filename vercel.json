@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/__/auth/:path*", "destination": "https://TON-PROJET.firebaseapp.com/__/auth/:path*" },
+    { "source": "/((?!__/|assets/).*)", "destination": "/index.html" }
+  ]
+}

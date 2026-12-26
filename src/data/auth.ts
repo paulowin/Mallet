@@ -7,18 +7,11 @@ import {
   signOut as fbSignOut,
   type User,
 } from 'firebase/auth';
+import { isStandalone } from '../lib/device';
 import { auth } from './firebase';
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: 'select_account' });
-
-/** Vrai quand l'app est lancée depuis l'écran d'accueil de l'iPhone (mode PWA). */
-function isStandalone(): boolean {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
-}
 
 /**
  * Popup sur ordinateur et dans Safari ; redirection dans la PWA installée,

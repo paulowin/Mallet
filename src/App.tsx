@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
+import { UpdateBanner } from './components/layout/UpdateBanner';
 import { AuthProvider, useAuth } from './hooks/AuthProvider';
 import { Goals } from './pages/Goals';
 import { Home } from './pages/Home';
@@ -41,6 +42,7 @@ export default function App() {
       <BrowserRouter>
         <Gate />
       </BrowserRouter>
+      <UpdateBanner />
     </AuthProvider>
   );
 }
